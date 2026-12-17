@@ -1,0 +1,8 @@
+# How this component runs in an environment (the ephemeral ones included).
+services:
+  vivero-web:
+    build: .
+    ports: ['8080:8080']
+    environment:
+      API_UPSTREAM: http://vivero-api:3000
+    depends_on: [vivero-api]

@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# Simulated deployment: builds the site with the environment's settings and "publishes" it.
+# Simulated deployment: builds the site of the release and "publishes" it.
 set -euo pipefail
 ENVIRONMENT="${1:?environment}"
 VERSION="${APP_VERSION:?APP_VERSION}"
-npm run build --silent
-cat > dist/config.js <<CONFIG
-window.VIVERO_CONFIG = { apiUrl: 'https://api.${ENVIRONMENT}.vivero.example', version: '${VERSION}', environment: '${ENVIRONMENT}' };
-CONFIG
+APP_ENV="${ENVIRONMENT}" npm run build --silent
 echo "Uploading $(ls dist | wc -l) files to the ${ENVIRONMENT} CDN (simulated)"
 sleep 2
 echo "Invalidating the ${ENVIRONMENT} cache (simulated)"

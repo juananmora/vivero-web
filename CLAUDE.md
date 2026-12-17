@@ -1,6 +1,6 @@
 # vivero-web
 
-Web front of the Vivero plant catalogue: static HTML, CSS and ES modules, no dependencies. It reads `GET /api/plants` from vivero-api (URL in `config.js`).
+Web front of the Vivero plant catalogue: static HTML, CSS and ES modules, no dependencies. It reads `GET /api/plants` from vivero-api (through its own server: `/api/*` is forwarded to `API_UPSTREAM`).
 
 ## Commands
 
@@ -10,6 +10,7 @@ Web front of the Vivero plant catalogue: static HTML, CSS and ES modules, no dep
 ## Layout
 
 - Page in `public/`, logic in `src/`, tests in `test/*.test.js`.
+- `compose.yaml`: how the component runs in an environment (`APP_VERSION`, `APP_ENV`).
 - `scripts/deploy.sh <env>` and `scripts/smoke-test.sh <env>`: what the deployment pipelines run.
 
 ## How changes are made (OpenSpec)
