@@ -1,0 +1,11 @@
+:root { --leaf: #2f5d3a; --soil: #5b4636; --paper: #f6f3ea; --card: #fffdf7; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--paper); color: #222; }
+header, footer, main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+h1 { font-family: Georgia, serif; color: var(--leaf); margin: 0; font-size: 2.5rem; }
+header p, footer { color: var(--soil); }
+.grid { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card { background: var(--card); border: 1px solid #e2dcc9; border-radius: 12px; padding: 1rem; }
+.card h2 { margin: 0; font-size: 1.15rem; color: var(--leaf); }
+.card i { color: var(--soil); font-size: 0.85rem; }
+.price { font-weight: 700; }

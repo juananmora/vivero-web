@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: vivero-web
+  title: Vivero Web
+  description: Web del catálogo de plantas
+  tags: [javascript, web]
+spec:
+  type: website
+  lifecycle: production
+  owner: vivero-team
+  system: vivero
+  dependsOn:
+    - component:default/vivero-api
