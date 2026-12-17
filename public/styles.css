@@ -1,11 +1,32 @@
-:root { --leaf: #2f5d3a; --soil: #5b4636; --paper: #f6f3ea; --card: #fffdf7; }
+/* Paleta de marca: fondo blanco, texto negro o gris oscuro, púrpura de acento. */
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --muted: #4d4d4d;
+  --surface: #f4f4f4;
+  --border: #d9d9d9;
+  --accent: #7500c0;
+  --focus: #a100ff;
+  --brand-bg: #000000;
+  --brand-text: #ffffff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: var(--paper); color: #222; }
-header, footer, main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
-h1 { font-family: Georgia, serif; color: var(--leaf); margin: 0; font-size: 2.5rem; }
-header p, footer { color: var(--soil); }
+body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; }
+header { background: var(--bg); }
+.brand-bar { background: var(--brand-bg); color: var(--brand-text); }
+.brand-mark { display: block; max-width: 960px; margin: 0 auto; padding: 0.75rem 1.5rem; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.header-inner, main, .footer-inner { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+h1 { font-family: var(--font); font-weight: 700; color: var(--text); margin: 0; font-size: 2.5rem; }
+header p, footer { color: var(--muted); }
+footer { background: var(--surface); border-top: 1px solid var(--border); }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; font-size: 0.85rem; }
+.demo-notice { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#status { margin: 0 0 1rem; padding: 0.75rem 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 4px; }
 .grid { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-.card { background: var(--card); border: 1px solid #e2dcc9; border-radius: 12px; padding: 1rem; }
-.card h2 { margin: 0; font-size: 1.15rem; color: var(--leaf); }
-.card i { color: var(--soil); font-size: 0.85rem; }
-.price { font-weight: 700; }
+.card { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+.card h2 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.card i { color: var(--muted); font-size: 0.85rem; }
+.price { font-weight: 700; color: var(--accent); }

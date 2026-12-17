@@ -8,14 +8,22 @@
   </head>
   <body>
     <header>
-      <h1>Vivero</h1>
-      <p>Plantas para cada rincón de casa</p>
+      <div class="brand-bar"><span class="brand-mark">Vivero demo</span></div>
+      <div class="header-inner">
+        <h1>Vivero</h1>
+        <p>Plantas para cada rincón de casa</p>
+      </div>
     </header>
     <main>
       <p id="status" role="status">Cargando el catálogo…</p>
       <ul id="plants" class="grid"></ul>
     </main>
-    <footer><span id="version"></span></footer>
+    <footer>
+      <div class="footer-inner">
+        <p class="demo-notice">Demo con datos ficticios. No es un producto de Accenture.</p>
+        <span id="version"></span>
+      </div>
+    </footer>
     <script src="config.js"></script>
     <script type="module" src="app.js"></script>
   </body>
