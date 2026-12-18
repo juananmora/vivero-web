@@ -96,6 +96,10 @@ test('footer states that the demo is fictitious and not an Accenture product', (
   assert.match(footer, /[Nn]o es un producto de Accenture/);
 });
 
+test('footer shows the catalogue brand text', () => {
+  assert.match(footer, /Vivero · catálogo de plantas/);
+});
+
 test('any logo file in public/ is served with a non-empty alt text', () => {
   const logos = readdirSync(new URL('../public/', import.meta.url)).filter((f) => /logo/i.test(f));
   const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((m) => m[0]);
