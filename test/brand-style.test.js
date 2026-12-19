@@ -91,6 +91,28 @@ test('index.html has the brand marker, title, subtitle and version slot', () => 
   assert.match(footer, /id="version"/);
 });
 
+test('catalog subtitle is present right after the title', () => {
+  const main = html.match(/<main[\s\S]*?<\/main>/)[0];
+  assert.match(
+    main,
+    /<h2 id="catalog-title">[^<]*<\/h2>\s*<p id="catalog-subtitle">Cat\u00e1logo actualizado a diario<\/p>/,
+    'el subt\u00edtulo debe aparecer inmediatamente despu\u00e9s de #catalog-title',
+  );
+});
+
+test('catalog subtitle has a smaller font size than the catalog title', () => {
+  const titleRule = findRule('#catalog-title');
+  const subtitleRule = findRule('#catalog-subtitle');
+  const titleSize = titleRule.match(/font-size:\s*([\d.]+)rem/);
+  const subtitleSize = subtitleRule.match(/font-size:\s*([\d.]+)rem/);
+  assert.ok(titleSize, 'falta font-size en #catalog-title');
+  assert.ok(subtitleSize, 'falta font-size en #catalog-subtitle');
+  assert.ok(
+    parseFloat(subtitleSize[1]) < parseFloat(titleSize[1]),
+    'el font-size de #catalog-subtitle debe ser menor que el de #catalog-title',
+  );
+});
+
 test('footer states that the demo is fictitious and not an Accenture product', () => {
   assert.match(footer, /datos ficticios/);
   assert.match(footer, /[Nn]o es un producto de Accenture/);
