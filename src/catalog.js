@@ -13,6 +13,12 @@ export const plantCard = (plant) =>
     <p class="price">${formatPrice(plant.price)}</p>
   </li>`;
 
+export const catalogTitle = (count) => {
+  if (count === 0) return 'Catálogo (sin plantas)';
+  if (count === 1) return 'Catálogo (1 planta)';
+  return `Catálogo (${count} plantas)`;
+};
+
 export const loadPlants = async (apiUrl, fetchImpl = fetch) => {
   const response = await fetchImpl(`${apiUrl}/api/plants`);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
