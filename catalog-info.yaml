@@ -10,5 +10,7 @@ spec:
   lifecycle: production
   owner: vivero-team
   system: vivero
+  consumesApis:
+    - vivero-plants
   dependsOn:
     - component:default/vivero-api
