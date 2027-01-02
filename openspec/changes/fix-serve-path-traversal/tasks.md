@@ -6,9 +6,9 @@ Iteración: iter-6
 
 ## 1. Barreras estructurales en src/serve.js (dlv-frontend-engineer)
 
-- [ ] 1.1 Servir los estáticos desde un índice de `root`: al crear el servidor, recorrer `resolve(root)` con `readdirSync(..., { recursive: true, withFileTypes: true })` (solo ficheros) y crear un `Map` de `'/' + ruta relativa con '/'` a la ruta absoluta; en cada petición, `files.get(path)` (`/` → `/index.html`); sin valor → 404 `not found`; con valor → `extname` y `createReadStream` sobre el valor del mapa. Quitar `existsSync`, el `resolve` por petición y la comprobación de prefijo (RF-01, RNF-01, RNF-02)
+- [x] 1.1 Servir los estáticos desde un índice de `root`: al crear el servidor, recorrer `resolve(root)` con `readdirSync(..., { recursive: true, withFileTypes: true })` (solo ficheros) y crear un `Map` de `'/' + ruta relativa con '/'` a la ruta absoluta; en cada petición, `files.get(path)` (`/` → `/index.html`); sin valor → 404 `not found`; con valor → `extname` y `createReadStream` sobre el valor del mapa. Quitar `existsSync`, el `resolve` por petición y la comprobación de prefijo (RF-01, RNF-01, RNF-02)
   - Verificación: `npm test` en verde con los casos existentes «serves the site and forwards the API», «does not serve files outside root» y «does not serve a file requested with a trailing slash» sin editar (AC-01, AC-02, AC-04); revisión del diff: la ruta de `createReadStream` sale de `files.get(...)` (AC-03); solo imports `node:*`
-- [ ] 1.2 Construir la URL del API desde la configuración: `const target = new URL(apiUpstream); target.pathname = pathname; target.search = search;` y `fetch(target)`; eliminar la comparación de `origin` (RF-03, RNF-01, RNF-02)
+- [x] 1.2 Construir la URL del API desde la configuración: `const target = new URL(apiUpstream); target.pathname = pathname; target.search = search;` y `fetch(target)`; eliminar la comparación de `origin` (RF-03, RNF-01, RNF-02)
   - Verificación: `npm test` en verde con «serves the site and forwards the API» y «forwards manipulated paths only to the configured API» sin editar (AC-06, AC-07); revisión del diff de `src/serve.js`
 
 ## 2. Tests y cobertura (dlv-qa-engineer)
