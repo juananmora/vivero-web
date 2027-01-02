@@ -6,9 +6,9 @@ Iteración: iter-5
 
 ## 1. Barreras en src/serve.js (dlv-frontend-engineer)
 
-- [ ] 1.1 Confinar el reenvío `/api/*` al upstream: construir `const target = new URL(pathname + search, apiUpstream)` y hacer `fetch(target)` solo si `target.origin === new URL(apiUpstream).origin`; si no, responder 404 `not found` con `text()` (RF-01, RNF-01, RNF-02)
+- [x] 1.1 Confinar el reenvío `/api/*` al upstream: construir `const target = new URL(pathname + search, apiUpstream)` y hacer `fetch(target)` solo si `target.origin === new URL(apiUpstream).origin`; si no, responder 404 `not found` con `text()` (RF-01, RNF-01, RNF-02)
   - Verificación: `npm test` en verde; el caso existente «serves the site and forwards the API» sigue pasando sin editarse (AC-01, AC-06); revisión del diff de `src/serve.js`
-- [ ] 1.2 Confinar los estáticos a `root`: `const rootAbs = resolve(root)`, `const file = resolve(rootAbs, '.' + (pathname === '/' ? '/index.html' : pathname))` y exigir `file.startsWith(rootAbs + sep)` antes de `existsSync`/`createReadStream`; si no, 404 (RF-02, RNF-01, RNF-02)
+- [x] 1.2 Confinar los estáticos a `root`: `const rootAbs = resolve(root)`, `const file = resolve(rootAbs, '.' + (pathname === '/' ? '/index.html' : pathname))` y exigir `file.startsWith(rootAbs + sep)` antes de `existsSync`/`createReadStream`; si no, 404 (RF-02, RNF-01, RNF-02)
   - Verificación: `npm test` en verde; `GET /` sigue devolviendo `index.html` con «Vivero» (AC-03) y `/nope` 404 (AC-06); sin imports nuevos fuera de `node:*`
 
 ## 2. Tests de regresión de seguridad (dlv-qa-engineer)
