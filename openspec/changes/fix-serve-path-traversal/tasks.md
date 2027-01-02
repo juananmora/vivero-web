@@ -20,7 +20,7 @@ Iteración: iter-6
 
 ## 3. Revisión de seguridad (dlv-security-engineer)
 
-- [ ] 3.1 Revisar el diff de `src/serve.js` contra `jssecurity:S2083` y CodeQL `js/request-forgery`: la entrada del usuario no forma parte de la ruta abierta ni del host llamado (RF-01, RF-03)
+- [x] 3.1 Revisar el diff de `src/serve.js` contra `jssecurity:S2083` y CodeQL `js/request-forgery`: la entrada del usuario no forma parte de la ruta abierta ni del host llamado (RF-01, RF-03)
   - Verificación: informe `reports/iter-6/dlv-security-engineer.md` con el veredicto y el flujo de taint revisado de las líneas de `fetch` y `createReadStream` (AC-03, AC-07)
 
 ## 4. Verificación de integración (dlv-reviewer)
