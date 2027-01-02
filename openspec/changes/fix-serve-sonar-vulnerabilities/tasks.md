@@ -22,7 +22,7 @@ Iteración: iter-5
 
 ## 3. Revisión de seguridad (dlv-security-engineer)
 
-- [ ] 3.1 Revisar el diff de `src/serve.js` contra jssecurity:S5144 y jssecurity:S2083 y confirmar que las barreras cubren los flujos de las líneas 16 y 26 (RF-01, RF-02)
+- [x] 3.1 Revisar el diff de `src/serve.js` contra jssecurity:S5144 y jssecurity:S2083 y confirmar que las barreras cubren los flujos de las líneas 16 y 26 (RF-01, RF-02)
   - Verificación: informe `reports/iter-5/dlv-security-engineer.md` con el veredicto; el cierre en SonarCloud (AC-10) lo confirma una persona en el análisis de CI
 
 ## 4. Verificación de integración (dlv-reviewer)
