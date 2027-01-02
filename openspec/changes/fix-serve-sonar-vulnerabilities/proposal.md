@@ -10,7 +10,7 @@ SonarCloud (proyecto `juananmora_vivero-web`, rama `main`) reporta dos vulnerabi
 
 - **RF-01 Reenvío `/api/*` confinado al upstream (S5144)**: el servidor SHALL construir la URL del upstream a partir de `apiUpstream` (p. ej. `new URL(pathname + search, apiUpstream)`) y solo hacer `fetch` si su `origin` coincide con el de `apiUpstream`; si no, responde sin contactar con otro host (404, respuesta ya existente).
 - **RF-02 Ficheros estáticos confinados a `root` (S2083)**: el servidor SHALL resolver la ruta pedida contra la ruta absoluta de `root` (`resolve`) y comprobar que queda dentro de ella (prefijo con `sep`) antes de `existsSync`/`createReadStream`; si no, responde 404.
-- **RF-03 Tests de regresión de seguridad**: `test/serve.test.js` SHALL añadir casos nuevos que prueben que un intento de traversal (p. ej. `/..%2fpackage.json`) responde 404 y que el reenvío llega siempre al upstream configurado.
+- **RF-03 Tests de regresión de seguridad**: `test/serve.test.js` SHALL añadir casos nuevos que prueben que un intento de traversal (p. ej. `/..%2fpackage.json`) responde 404 y que el reenvío llega siempre al upstream configurado. Fallan si se pierde ese confinamiento observable; no al quitar solo una barrera, porque `new URL` normaliza antes y ninguna petición probada llega a ella (ajustado en dlv-qa).
 - **RNF-01 Sin cambio de comportamiento**: los casos existentes de `test/serve.test.js` (servir `/`, reenviar `/api/plants?x=1` con la misma ruta y query, 404, 405, 502) SHALL seguir pasando sin modificarse; el contrato HTTP no cambia.
 - **RNF-02 Cambio mínimo**: solo cambian `src/serve.js` y `test/serve.test.js`; sin dependencias nuevas (regla de `CLAUDE.md`) y con cobertura de línea ≥ 80 % en `src/serve.js`.
 

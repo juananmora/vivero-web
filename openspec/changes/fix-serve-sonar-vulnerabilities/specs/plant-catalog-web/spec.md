@@ -36,13 +36,19 @@ El servidor web SHALL servir solo ficheros cuya ruta resuelta quede dentro del d
 
 ### Requirement: RF-03 Tests de regresión de seguridad en test/serve.test.js
 
-El proyecto SHALL tener casos de test nuevos en `test/serve.test.js` que verifiquen el confinamiento a `root` de los ficheros estáticos y el destino único del reenvío `/api/*`, y que fallen si alguna de las dos protecciones se elimina.
+El proyecto SHALL tener casos de test nuevos en `test/serve.test.js` que verifiquen el confinamiento a `root` de los ficheros estáticos y el destino único del reenvío `/api/*`, y que fallen si el servidor llega a servir un fichero de fuera de `root` o a reenviar a otro origin.
 
 #### Scenario: AC-05 Los tests de regresión pasan
 
 - **WHEN** se ejecuta `npm test` con la corrección aplicada
 - **THEN** los casos nuevos de AC-02 y AC-04 pasan y `reports/junit.xml` los registra
 - Validación: `npm test` y `reports/junit.xml`
+
+#### Scenario: AC-11 Los tests detectan la pérdida del confinamiento
+
+- **WHEN** los casos nuevos se ejecutan contra una copia temporal de `src/serve.js` que pierde la normalización de la ruta (la decodifica o reenvía `req.url` tal cual) y además la barrera correspondiente
+- **THEN** el caso de estáticos o el de reenvío falla
+- Validación: ejecución sobre copias temporales, anotada en `reports/iter-5/dlv-qa-engineer.md`
 
 ### Requirement: RNF-01 Sin cambio de comportamiento observable
 

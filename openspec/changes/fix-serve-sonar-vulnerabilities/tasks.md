@@ -13,11 +13,11 @@ Iteración: iter-5
 
 ## 2. Tests de regresión de seguridad (dlv-qa-engineer)
 
-- [ ] 2.1 Añadir en `test/serve.test.js` un caso nuevo con peticiones HTTP crudas (`node:net` o `http.request` con `path` literal) a `/..%2fpackage.json`, `/../package.json` y `/%2e%2e/package.json` que espere 404 y que el cuerpo no contenga el de `package.json` (RF-02, RF-03)
-  - Verificación: `npm test` (AC-04); el caso falla si se quita temporalmente la barrera de 1.2 en local (anotar el resultado en el informe)
-- [ ] 2.2 Añadir en `test/serve.test.js` un caso nuevo cuyo upstream de prueba registre las URLs recibidas y que pida `//evil.example/api/x` y `/api/..%2f..%2fx` por HTTP crudo: solo el upstream configurado recibe peticiones, o se responde 404 (RF-01, RF-03)
-  - Verificación: `npm test` (AC-02); el caso falla si se quita temporalmente la comprobación de origin de 1.1 en local (anotar el resultado)
-- [ ] 2.3 Comprobar que el diff de `test/serve.test.js` solo añade líneas y que la cobertura de línea de `src/serve.js` es ≥ 80 % (RNF-01, RNF-02)
+- [x] 2.1 Añadir en `test/serve.test.js` un caso nuevo con peticiones HTTP crudas (`node:net` o `http.request` con `path` literal) a `/..%2fpackage.json`, `/../package.json` y `/%2e%2e/package.json` que espere 404 y que el cuerpo no contenga el de `package.json` (RF-02, RF-03)
+  - Verificación: `npm test` (AC-04); el caso falla en una copia temporal que decodifica la ruta y no tiene la barrera de 1.2 (AC-11). Quitar solo la barrera no lo hace fallar: `new URL` normaliza antes
+- [x] 2.2 Añadir en `test/serve.test.js` un caso nuevo cuyo upstream de prueba registre las URLs recibidas y que pida `//evil.example/api/x` y `/api/..%2f..%2fx` por HTTP crudo: solo el upstream configurado recibe peticiones, o se responde 404 (RF-01, RF-03)
+  - Verificación: `npm test` (AC-02); el caso falla en una copia temporal que reenvía `req.url` sin la comprobación de origin (AC-11). Quitar solo la comprobación no lo hace fallar
+- [x] 2.3 Comprobar que el diff de `test/serve.test.js` solo añade líneas y que la cobertura de línea de `src/serve.js` es ≥ 80 % (RNF-01, RNF-02)
   - Verificación: `git diff -- test/serve.test.js` sin líneas eliminadas (AC-06) y `reports/lcov.info` registro `SF:src/serve.js` con LH/LF ≥ 0,80 (AC-09); informe en `reports/iter-5/dlv-qa-engineer.md`
 
 ## 3. Revisión de seguridad (dlv-security-engineer)
