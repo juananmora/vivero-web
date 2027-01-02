@@ -27,9 +27,9 @@ Iteración: iter-5
 
 ## 4. Verificación de integración (dlv-reviewer)
 
-- [ ] 4.1 Ejecutar `npm test` completo: `test/serve.test.js`, `test/catalog.test.js` y `test/brand-style.test.js` en verde, casos nuevos registrados en `reports/junit.xml` (RF-03, RNF-01)
+- [x] 4.1 Ejecutar `npm test` completo: `test/serve.test.js`, `test/catalog.test.js` y `test/brand-style.test.js` en verde, casos nuevos registrados en `reports/junit.xml` (RF-03, RNF-01)
   - Verificación: salida de `npm test` pegada en `reports/iter-5/dlv-reviewer.md` (AC-05, AC-07)
-- [ ] 4.2 Revisar el alcance: solo cambian `src/serve.js`, `test/serve.test.js`, `openspec/` y `reports/`; `package.json` y `package-lock.json` intactos (RNF-02)
+- [x] 4.2 Revisar el alcance: solo cambian `src/serve.js`, `test/serve.test.js`, `openspec/` y `reports/`; `package.json` y `package-lock.json` intactos (RNF-02)
   - Verificación: `git diff --stat` de la rama del intent frente a `main` (AC-08)
 
 ## Workflow follow-up
