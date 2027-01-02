@@ -13,9 +13,9 @@ Iteración: iter-6
 
 ## 2. Tests y cobertura (dlv-qa-engineer)
 
-- [ ] 2.1 Ejecutar la suite completa y comprobar que los casos actuales de `test/serve.test.js` pasan sin modificar sus líneas; añadir un caso solo si aporta cobertura nueva (p. ej. `/..%5cpackage.json` por HTTP crudo, si no está ya cubierto) (RF-02, RNF-01)
+- [x] 2.1 Ejecutar la suite completa y comprobar que los casos actuales de `test/serve.test.js` pasan sin modificar sus líneas; añadir un caso solo si aporta cobertura nueva (p. ej. `/..%5cpackage.json` por HTTP crudo, si no está ya cubierto) (RF-02, RNF-01)
   - Verificación: `npm test` y `reports/junit.xml` con todos los casos en verde, incluidos 404 en `/nope`, 405 en `POST` y 502 sin API (AC-04, AC-08); `git diff main -- test/serve.test.js` solo con líneas `+` o vacío (AC-05)
-- [ ] 2.2 Comprobar la cobertura de línea de `src/serve.js` (RNF-02)
+- [x] 2.2 Comprobar la cobertura de línea de `src/serve.js` (RNF-02)
   - Verificación: bloque `SF:src/serve.js` de `reports/lcov.info` con `LH/LF` ≥ 0,80 (AC-10); informe en `reports/iter-6/dlv-qa-engineer.md`
 
 ## 3. Revisión de seguridad (dlv-security-engineer)

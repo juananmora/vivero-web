@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="uses the brand palette and drops the previous one" time="0.000347" classname="test"/>
+	<testcase name="uses system fonts only, with one family for body and titles" time="0.000077" classname="test"/>
+	<testcase name="cards, price and status message have the brand style" time="0.000041" classname="test"/>
+	<testcase name="links and buttons show a visible focus indicator" time="0.000051" classname="test"/>
+	<testcase name="text and control colours meet WCAG AA" time="0.000106" classname="test"/>
+	<testcase name="index.html has the brand marker, title, subtitle and version slot" time="0.000045" classname="test"/>
+	<testcase name="catalog subtitle is present right after the title" time="0.000057" classname="test"/>
+	<testcase name="catalog subtitle has a smaller font size than the catalog title" time="0.000049" classname="test"/>
+	<testcase name="footer states that the demo is fictitious and not an Accenture product" time="0.000031" classname="test"/>
+	<testcase name="footer shows the catalogue brand text" time="0.000024" classname="test"/>
+	<testcase name="any logo file in public/ is served with a non-empty alt text" time="0.000085" classname="test"/>
+	<testcase name="formats the price in euros" time="0.000308" classname="test"/>
+	<testcase name="escapes what comes from the API" time="0.000086" classname="test"/>
+	<testcase name="reads the plants from the API" time="0.000428" classname="test"/>
+	<testcase name="shows the plant count next to the catalogue title" time="0.000036" classname="test"/>
+	<testcase name="serves the site and forwards the API" time="0.014897" classname="test"/>
+	<testcase name="does not serve files outside root" time="0.002937" classname="test"/>
+	<testcase name="does not serve a file requested with a trailing slash" time="0.000752" classname="test"/>
+	<testcase name="forwards manipulated paths only to the configured API" time="0.003133" classname="test"/>
+	<testcase name="serves files in folders of root, also with repeated slashes" time="0.002248" classname="test"/>
+	<testcase name="answers 404 when root does not exist" time="0.000743" classname="test"/>
+	<!-- tests 21 -->
+	<!-- suites 0 -->
+	<!-- pass 21 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 139.861524 -->
+</testsuites>
