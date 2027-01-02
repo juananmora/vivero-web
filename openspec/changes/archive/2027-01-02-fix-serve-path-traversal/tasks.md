@@ -27,7 +27,7 @@ Iteración: iter-6
 
 - [x] 4.1 Ejecutar `npm test` completo y revisar el alcance del diff frente a `main` (RF-01, RF-02, RF-03, RNF-01, RNF-02)
   - Verificación: salida de `npm test` pegada en `reports/iter-6/dlv-reviewer.md` (AC-08); `git diff --stat main` solo con `src/serve.js`, `test/serve.test.js`, `openspec/` y `reports/`, sin cambios en `package.json` ni `package-lock.json` (AC-09)
-- [ ] 4.2 Verificar en la PR, antes del merge, el cierre de las alertas: CodeQL en verde sin `js/request-forgery` abierta en la rama y SonarCloud sin `jssecurity:S2083` en `src/serve.js` para la PR; si no se puede consultar, declararlo no verificado en la decisión de la PR (RNF-03)
+- [x] 4.2 Verificar en la PR, antes del merge, el cierre de las alertas: CodeQL en verde sin `js/request-forgery` abierta en la rama y SonarCloud sin `jssecurity:S2083` en `src/serve.js` para la PR; si no se puede consultar, declararlo no verificado en la decisión de la PR (RNF-03)
   - Verificación: checks de la PR, alertas de code scanning filtradas por la rama y análisis de PR de SonarCloud (`juananmora_vivero-web`) citados en la decisión de la PR (AC-11, AC-12)
 
 ## Workflow follow-up
