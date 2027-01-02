@@ -3,6 +3,9 @@ import { createServer } from 'node:http';
 import { test } from 'node:test';
 import { createWeb } from '../src/serve.js';
 import { request } from 'node:http';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const listen = (server) =>
   new Promise((resolve) => server.listen(0, () => resolve(`http://localhost:${server.address().port}`)));
@@ -77,4 +80,25 @@ test('forwards manipulated paths only to the configured API', async (t) => {
     assert.deepEqual(asked, [forwarded], path);
   }
   assert.deepEqual(strayed, []);
+});
+
+test('serves files in folders of root, also with repeated slashes', async (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'vivero-'));
+  t.after(() => rmSync(root, { recursive: true }));
+  mkdirSync(join(root, 'assets'));
+  writeFileSync(join(root, 'assets', 'a.css'), 'a{}');
+  const web = createWeb({ root });
+  t.after(() => stop(web));
+  const base = await listen(web);
+  for (const path of ['/assets/a.css', '/.//assets//a.css']) {
+    assert.deepEqual(await rawGet(base, path), { status: 200, body: 'a{}' }, path);
+  }
+  assert.equal((await fetch(`${base}/assets/a.css`)).headers.get('content-type'), 'text/css; charset=utf-8');
+  assert.equal((await rawGet(base, '/assets')).status, 404);
+});
+
+test('answers 404 when root does not exist', async (t) => {
+  const web = createWeb({ root: 'no-such-folder' });
+  t.after(() => stop(web));
+  assert.equal((await rawGet(await listen(web), '/')).status, 404);
 });
