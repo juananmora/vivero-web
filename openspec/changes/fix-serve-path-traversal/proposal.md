@@ -24,7 +24,7 @@ _Ninguna._
 
 ### Modified Capabilities
 
-_Ninguna._ El comportamiento ya lo fija el requisito vivo `RF-02 Ficheros estáticos confinados a root (S2083)` de `plant-catalog-web` y no cambia: este cambio solo reestructura su implementación para que SonarCloud reconozca el saneo. Por eso `.openspec.yaml` lleva `skip_specs: true`.
+- `plant-catalog-web`: el comportamiento ya lo fija el requisito vivo `RF-02 Ficheros estáticos confinados a root (S2083)` y no cambia; el delta añade los criterios de aceptación de este cambio (saneo reconocible por SonarCloud, tests intactos, contrato HTTP, alcance y cierre de la incidencia). La stage de criterios retiró `skip_specs: true` de `.openspec.yaml` para poder escribir ese delta.
 
 ## Impact
 
